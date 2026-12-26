@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #EA580C;
+  --color-brand-hover: #C2410C;
+  --color-brand-soft: #FFF1E5;
+  --color-brand-border: #F5D5B8;
+  --color-espresso: #1C0E08;
+  --color-ink: #14110F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFFBF7;
+    color: #14110F;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #EA580C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm cream & soft apricot radial page background */
+.bg-peach-canvas {
+  background-color: #FFFBF7;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 100% 0%, rgba(255, 211, 173, 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 0% 38%, rgba(255, 224, 196, 0.42), transparent 68%),
+    radial-gradient(ellipse 65% 45% at 100% 68%, rgba(255, 214, 178, 0.48), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 10% 96%, rgba(255, 224, 196, 0.35), transparent 65%);
+}
+
+/* Soft peach hero card surface */
+.hero-peach-card {
+  background: linear-gradient(120deg, #FFFFFF 0%, #FFFBF6 44%, #FFF0E1 78%, #FFE5CE 100%);
+  border: 1px solid #F6DAC2;
+  box-shadow: 0 20px 60px -30px rgba(234, 88, 12, 0.14);
+}
+
+/* Soft peach floating navbar surface */
+.nav-peach-glass {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 245, 0.92) 60%, rgba(255, 232, 211, 0.9) 100%);
+  border: 1px solid #F5D5B8;
+  box-shadow: 0 8px 28px -12px rgba(234, 88, 12, 0.16);
+}
+
+/* Service & category card gradient */
+.card-peach-tint {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 55%, #FFF0E2 100%);
+  border: 1px solid #F5DCC5;
+}
+
+/* Warm apricot CTA banner */
+.cta-peach-banner {
+  background: linear-gradient(95deg, #FFF5EB 0%, #FFEBDA 48%, #FFE2C8 100%);
+  border: 1px solid #F5CFAF;
+  box-shadow: 0 18px 45px -28px rgba(234, 88, 12, 0.2);
+}
+
+/* Espresso dark footer */
+.bg-espresso-footer {
+  background-color: #1A0C06;
+  background-image:
+    radial-gradient(ellipse 60% 80% at 15% 0%, rgba(234, 88, 12, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 95% 100%, rgba(234, 88, 12, 0.08), transparent 60%);
+}
+
+/* Lightweight compositor-only animations (transform & opacity only) */
+@keyframes buyfendFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes buyfendFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: buyfendFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: buyfendFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: buyfendFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: buyfendFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-soft-float {
+  animation: buyfendFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
